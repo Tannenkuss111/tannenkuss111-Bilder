@@ -72,6 +72,58 @@
     else effect = "leaves";
   }
 
+  // Privater Testmodus über ?test=1
+  const params = new URLSearchParams(window.location.search);
+  const testMode = params.get("test") === "1";
+
+  const testEffects = {
+    snow: "❄️ Schnee",
+    blossoms: "🌸 Blüten",
+    summer: "☀️ Sommer",
+    leaves: "🍂 Herbstlaub",
+    christmas: "🎄 Weihnachten",
+    nikolaus: "🎅 Nikolaus",
+    advent: "🕯️ Advent",
+    fireworks: "🎆 Silvester",
+    halloween: "🎃 Halloween",
+    unity: "🇩🇪 Einheit",
+    walpurgis: "🔥 Walpurgis",
+    easter: "🐣 Ostern",
+    hearts: "❤️ Herzen"
+  };
+
+  if (testMode) {
+    const chosen = params.get("effect");
+    if (Object.keys(testEffects).includes(chosen)) {
+      effect = chosen;
+    }
+
+    const panel = document.createElement("div");
+    panel.style.cssText =
+      "position:fixed;top:12px;right:12px;z-index:1000001;" +
+      "background:#fff;padding:10px;border-radius:10px;" +
+      "box-shadow:0 2px 12px #0004;font:14px Arial;color:#222;";
+
+    const select = document.createElement("select");
+    select.style.cssText = "padding:8px;max-width:180px;";
+
+    Object.entries(testEffects).forEach(([key, name]) => {
+      const option = document.createElement("option");
+      option.value = key;
+      option.textContent = name;
+      option.selected = key === effect;
+      select.appendChild(option);
+    });
+
+    select.addEventListener("change", () => {
+      params.set("effect", select.value);
+      window.location.search = params.toString();
+    });
+
+    panel.appendChild(select);
+    document.body.appendChild(panel);
+  }
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   // Einstellungen
