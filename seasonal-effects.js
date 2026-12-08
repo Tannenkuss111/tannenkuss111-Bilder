@@ -268,7 +268,7 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    if (effect !== "fireworks" && Math.random() < 0.2) {
+    if (effect !== "fireworks" && Math.random() < 0.15) {
       addParticle();
     }
 
