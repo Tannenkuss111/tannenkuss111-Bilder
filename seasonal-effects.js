@@ -176,7 +176,7 @@
 
     // Dezenter Eiskristall-Schimmer
     ctx.shadowColor = "#b8e5ff";
-    ctx.shadowBlur = p.size * 0.8;
+    ctx.shadowBlur = p.size * 0.3;
 
     for (let i = 0; i < 6; i++) {
       ctx.save();
