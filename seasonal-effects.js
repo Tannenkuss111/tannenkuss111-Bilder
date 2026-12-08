@@ -80,7 +80,7 @@
   ).matches) return;
 
   // Einstellungen
-  const DURATION = 10000; // 10 Sekunden
+  const DURATION = 15000; // 15 Sekunden
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
 
