@@ -78,8 +78,8 @@
   // Einstellungen
   const DURATION = 10000;           // 10 Sekunden normale Animation
   const FADE_DURATION = 3000;       // danach 3 Sekunden sanft ausblenden
-  const MAX_PARTICLES = 110;        // maximale Anzahl der Partikel
-  const SPAWN_CHANCE = 0.55;        // höher = mehr Partikel
+  const MAX_PARTICLES = 40;        // maximale Anzahl der Partikel
+  const SPAWN_CHANCE = 0.3;        // höher = mehr Partikel
   const FRAME_INTERVAL = 1000 / 60; // maximal 60 Bilder pro Sekunde
   const MAX_DPR = 1.5;              // begrenzt die Zeichenauflösung
 
