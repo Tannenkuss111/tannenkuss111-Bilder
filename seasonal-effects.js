@@ -191,10 +191,39 @@
     ctx.rotate(p.angle);
     ctx.fillStyle = p.color;
 
-    if (effect === "snow" || effect === "christmas") {
+    
+if (effect === "snow" || effect === "christmas") {
+  ctx.strokeStyle = p.color;
+  ctx.lineWidth = Math.max(1, p.size * 0.18);
+  ctx.lineCap = "round";
+
+  for (let i = 0; i < 6; i++) {
+    ctx.save();
+    ctx.rotate(Math.PI * i / 3);
+
+    // Hauptarm
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -p.size * 2.2);
+    ctx.stroke();
+
+    // Kleine Seitenäste
+    for (let j = 1; j <= 2; j++) {
+      const y = -p.size * (0.7 + j * 0.55);
+      const branch = p.size * 0.65;
+
       ctx.beginPath();
-      ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(0, y);
+      ctx.lineTo(-branch, y - branch * 0.65);
+      ctx.moveTo(0, y);
+      ctx.lineTo(branch, y - branch * 0.65);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+}
+
     } else if (effect === "hearts") {
       drawHeart(0, 0, p.size);
     } else if (effect === "easter") {
