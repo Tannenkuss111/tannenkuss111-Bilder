@@ -258,7 +258,7 @@
 
   // Normale fallende Emojis
   function spawnEmoji() {
-    if (particles.length >= 40) return;
+    if (particles.length >= 25) return;
 
     const list = emojiSets[effect];
     const symbol = list[Math.floor(Math.random() * list.length)];
@@ -363,7 +363,7 @@
     if (
       !stopping &&
       effect !== "fireworks" &&
-      t - lastSpawn > 260
+      t - lastSpawn > 320
     ) {
       spawnEmoji();
       lastSpawn = t;
